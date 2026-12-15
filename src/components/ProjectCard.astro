@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectPreview from './ProjectPreview.astro';
+import TechTags from './TechTags.astro';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { accent, glow, title, description, category, kind, technologies, cover, illustration } = project.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<article class="project" data-kind={kind} style={{ '--accent': accent, '--glow': glow }}>
+	<ProjectPreview cover={cover} illustration={illustration} />
+	<div class="projectbody">
+		<div class="category">{category}</div>
+		<h3><a class="project-link" href={`${base}/proyek/${project.id}/`}>{title} <span aria-hidden="true">↗</span></a></h3>
+		<p>{description}</p>
+		<TechTags technologies={technologies} />
+	</div>
+</article>

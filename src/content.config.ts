@@ -1,0 +1,31 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const hexColor = z.string().regex(/^#[0-9a-f]{6}$/i);
+
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
+	schema: ({ image }) => z.object({
+		title: z.string().min(1),
+		description: z.string().min(1),
+		category: z.string().min(1),
+		kind: z.enum(['internal', 'business']),
+		technologies: z.array(z.string().min(1)).default([]),
+		order: z.number().int().nonnegative().default(100),
+		accent: hexColor.default('#60a5fa'),
+		glow: hexColor.default('#203e67'),
+		cover: z.object({
+			src: image(),
+			alt: z.string().min(1),
+		}).optional(),
+		illustration: z.object({
+			label: z.string(),
+			title: z.string(),
+			metrics: z.tuple([z.string(), z.string(), z.string()]),
+			variant: z.enum(['chart', 'table', 'question']),
+		}).optional(),
+	}),
+});
+
+export const collections = { projects };

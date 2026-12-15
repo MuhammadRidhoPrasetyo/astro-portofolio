@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const categories = [
+	{ kind: 'internal', name: 'Sistem perusahaan' },
+	{ kind: 'business', name: 'Aplikasi bisnis' },
+] as const;
+
+const filters = [
+	{ kind: 'all', name: 'Semua proyek', count: projects.length },
+	...categories.map(({ kind, name }) => ({
+		kind,
+		name,
+		count: projects.filter(({ data }) => data.kind === kind).length,
+	})),
+].filter(({ count }) => count > 0);
+---
+
+<section class="section" id="projects" aria-labelledby="projects-heading">
+	<h2 class="section-heading" id="projects-heading">Proyek saya</h2>
+	{filters.length > 2 && (
+		<div class="filters" id="project-filters" role="group" aria-label="Filter proyek" hidden>
+			{filters.map(({ kind, name, count }) => (
+				<button
+					type="button"
+					class="filter"
+					aria-pressed={kind === 'all' ? 'true' : 'false'}
+					aria-controls="project-list"
+					data-filter={kind}
+				>
+					{name} · {count}
+				</button>
+			))}
+		</div>
+	)}
+	{projects.length > 0 ? (
+		<div class="projects" id="project-list">
+			{projects.map((project) => <ProjectCard project={project} />)}
+		</div>
+	) : (
+		<p>Belum ada proyek yang ditampilkan.</p>
+	)}
+</section>
+
+<script>
+	const filters = document.getElementById('project-filters');
+
+	if (filters) {
+		const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-filter]');
+		const projects = document.querySelectorAll<HTMLElement>('#project-list [data-kind]');
+
+		for (const button of buttons) {
+			button.addEventListener('click', () => {
+				const filter = button.dataset.filter;
+
+				for (const option of buttons) {
+					option.setAttribute('aria-pressed', String(option === button));
+				}
+
+				for (const project of projects) {
+					project.hidden = filter !== 'all' && project.dataset.kind !== filter;
+				}
+			});
+		}
+
+		filters.hidden = false;
+	}
+</script>

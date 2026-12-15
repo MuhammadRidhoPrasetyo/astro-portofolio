@@ -1,46 +1,45 @@
-# Astro Starter Kit: Basics
+# Portofolio Ridho Prasetyo
+
+Portofolio statis dengan Astro. Daftar proyek dan halaman detail dibangun dari Markdown.
+
+## Menjalankan secara lokal
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev -- --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Gunakan `npm run astro -- dev status`, `npm run astro -- dev logs`, dan `npm run astro -- dev stop` untuk mengelola server. Jalankan `npm run build` untuk menghasilkan situs statis di `dist/`.
 
-## 🚀 Project Structure
+## Menambahkan proyek
 
-Inside of your Astro project, you'll see the following folders and files:
+Buat file seperti `src/content/projects/aplikasi-inventaris.md`. Nama file menjadi bagian dari URL, misalnya `/proyek/aplikasi-inventaris/`.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```md
+---
+title: Aplikasi Inventaris
+description: Ringkasan singkat yang tampil di kartu proyek.
+category: Inventaris
+kind: internal
+technologies: [Laravel, MySQL]
+order: 5
+---
+
+Jelaskan tujuan proyek dan kontribusi Anda di sini.
+
+## Fitur utama
+
+- Tulis fitur yang ingin Anda tampilkan.
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- Pilih `kind: internal` untuk sistem perusahaan atau `kind: business` untuk aplikasi bisnis.
+- Nilai `order` yang lebih kecil tampil lebih awal. Jika tidak diisi, nilainya 100.
+- Untuk menampilkan tangkapan layar pada kartu dan halaman detail, simpan gambar di dekat file Markdown dan tambahkan `cover` ke frontmatter.
 
-## 🧞 Commands
+```yaml
+cover:
+  src: ./inventaris.png
+  alt: Dasbor aplikasi inventaris
+```
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Perbarui alamat email dan URL profil di `src/data/contact.ts`.

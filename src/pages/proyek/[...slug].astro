@@ -1,0 +1,43 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import TechTags from '../../components/TechTags.astro';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, category, technologies, cover, illustration, accent, glow } = project.data;
+const { Content } = await render(project);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout title={`${title} — Ridho Prasetyo`} description={description}>
+	<article class="project-detail" style={{ '--accent': accent, '--glow': glow }}>
+		<a class="back-link" href={`${base}/#projects`}><span aria-hidden="true">←</span> Semua proyek</a>
+		<header>
+			<div class="category">{category}</div>
+			<h1>{title}</h1>
+			<TechTags technologies={technologies} />
+		</header>
+		{(cover || illustration) && (
+			<div class="detail-preview">
+				<ProjectPreview cover={cover} illustration={illustration} />
+			</div>
+		)}
+		<div class="project-content">
+			{project.body?.trim() ? <Content /> : <p>{description}</p>}
+		</div>
+	</article>
+</Layout>

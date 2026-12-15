@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+type ProjectData = CollectionEntry<'projects'>['data'];
+type Props = Pick<ProjectData, 'cover' | 'illustration'>;
+
+const { cover, illustration } = Astro.props;
+const chartHeights = [35, 68, 50, 82, 61, 92];
+---
+
+{cover ? (
+	<Image class="project-cover" src={cover.src} alt={cover.alt} />
+) : illustration && (
+	<div class="mock" aria-hidden="true">
+		<div class="mockwindow">
+			<div class="mocktop"><i></i><i></i><i></i><span>{illustration.label}</span></div>
+			<div class="mockmain">
+				<div class="sidebar">
+					<div class="sk on"></div>
+					<div class="sk"></div>
+					<div class="sk"></div>
+					<div class="sk"></div>
+				</div>
+				<div class="mockcontent">
+					<div class="mocktitle">{illustration.title}</div>
+					<div class="minirow">
+						{illustration.metrics.map((metric) => <div class="minicard">{metric}<b>—</b></div>)}
+					</div>
+					{illustration.variant === 'chart' && (
+						<div class="chart">
+							{chartHeights.map((height) => <i style={{ height: `${height}%` }}></i>)}
+						</div>
+					)}
+					{illustration.variant === 'table' && (
+						<div class="tablelines">
+							{Array.from({ length: 3 }, () => <div><i></i><i></i><i></i></div>)}
+						</div>
+					)}
+					{illustration.variant === 'question' && (
+						<div class="question"><b>Soal psikotes</b><span></span><span></span><span></span></div>
+					)}
+				</div>
+			</div>
+		</div>
+		<span class="mocklabel">Ilustrasi tampilan</span>
+	</div>
+)}

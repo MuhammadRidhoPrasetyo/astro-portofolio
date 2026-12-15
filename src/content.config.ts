@@ -19,6 +19,12 @@ const projects = defineCollection({
 			src: image(),
 			alt: z.string().min(1),
 		}).optional(),
+		gallery: z.array(z.object({
+			src: image(),
+			alt: z.string().min(1),
+			title: z.string().min(1),
+			caption: z.string().min(1).optional(),
+		})).default([]),
 		illustration: z.object({
 			label: z.string(),
 			title: z.string(),

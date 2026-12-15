@@ -915,6 +915,24 @@ a:focus-visible {
   border-radius: 8px;
 }
 
+.project-diagram {
+  margin-block: 20px;
+  padding: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101823;
+}
+
+.project-diagram p {
+  margin: 0;
+}
+
+.project-diagram img {
+  max-width: none;
+  margin-inline: auto;
+}
+
 .project-content pre {
   padding: 16px;
   border-radius: 8px;

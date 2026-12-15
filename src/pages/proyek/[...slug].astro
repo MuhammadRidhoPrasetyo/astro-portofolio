@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import TechTags from '../../components/TechTags.astro';
 
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, category, technologies, cover, illustration, accent, glow } = project.data;
+const { title, description, category, technologies, cover, gallery, illustration, accent, glow } = project.data;
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -31,7 +32,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			<h1>{title}</h1>
 			<TechTags technologies={technologies} />
 		</header>
-		{(cover || illustration) && (
+		{gallery.length > 0 ? (
+			<ProjectGallery images={gallery} />
+		) : (cover || illustration) && (
 			<div class="detail-preview">
 				<ProjectPreview cover={cover} illustration={illustration} />
 			</div>

@@ -7,6 +7,8 @@ const { technologies } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const devicons = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
 const simpleIcons = 'https://api.iconify.design/simple-icons';
+const vueLogo = `${devicons}/vuejs/vuejs-original.svg`;
+const nuxtLogo = `${devicons}/nuxtjs/nuxtjs-original.svg`;
 
 const logos: Partial<Record<string, string>> = {
 	PHP: `${devicons}/php/php-original.svg`,
@@ -14,8 +16,14 @@ const logos: Partial<Record<string, string>> = {
 	Livewire: `${simpleIcons}/livewire.svg?color=%23FB83B5`,
 	Filament: `${simpleIcons}/filament.svg?color=%23FBBF24`,
 	'Inertia.js': `${simpleIcons}/inertia.svg?color=%23A78BFA`,
-	'Vue.js': `${devicons}/vuejs/vuejs-original.svg`,
-	'Nuxt UI': `${devicons}/nuxtjs/nuxtjs-original.svg`,
+	Vue: vueLogo,
+	'Vue.js': vueLogo,
+	'Vue 3': vueLogo,
+	'Vue Flow': `${base}/icons/vue-flow.png`,
+	Nuxt: nuxtLogo,
+	'Nuxt 4': nuxtLogo,
+	'Nuxt UI': nuxtLogo,
+	TypeScript: `${devicons}/typescript/typescript-original.svg`,
 	HTML: `${devicons}/html5/html5-original.svg`,
 	CSS: `${devicons}/css3/css3-original.svg`,
 	MySQL: `${devicons}/mysql/mysql-original.svg`,
@@ -23,8 +31,9 @@ const logos: Partial<Record<string, string>> = {
 	Go: `${devicons}/go/go-original.svg`,
 	Gin: `${simpleIcons}/gin.svg?color=%235EC9ED`,
 	GORM: `${base}/icons/gorm.png`,
-	Nuxt: `${devicons}/nuxtjs/nuxtjs-original.svg`,
 	PostgreSQL: `${devicons}/postgresql/postgresql-original.svg`,
+	'Drizzle ORM': `${simpleIcons}/drizzle.svg?color=%23C5F74F`,
+	'Better Auth': `${simpleIcons}/betterauth.svg?color=%23F8FAFC`,
 };
 ---
 

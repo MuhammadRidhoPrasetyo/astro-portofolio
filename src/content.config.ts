@@ -10,7 +10,7 @@ const projects = defineCollection({
 		title: z.string().min(1),
 		description: z.string().min(1),
 		category: z.string().min(1),
-		kind: z.enum(['internal', 'business']),
+		kind: z.enum(['internal', 'business', 'personal']),
 		technologies: z.array(z.string().min(1)).default([]),
 		order: z.number().int().nonnegative().default(100),
 		accent: hexColor.default('#60a5fa'),

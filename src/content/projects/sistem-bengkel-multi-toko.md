@@ -197,19 +197,6 @@ Rute menerima permintaan, Form Request memvalidasi input pada alur yang mengguna
 
 [Dependensi PHP](composer.lock) · [Dependensi frontend](package-lock.json) · [Konfigurasi Vite](vite.config.js) · [Konfigurasi Docker](docker-compose.yml) · [Konfigurasi pengujian](phpunit.xml)
 
-### Peta data untuk membaca satu transaksi
-
-| Pertanyaan | Data yang terkait |
-| --- | --- |
-| Siapa yang boleh mengelola cabang ini? | `users`, `stores`, `store_user`, serta tabel role dan permission. |
-| Varian apa yang dijual dan di mana stoknya? | `products`, `product_variants`, `product_stocks`, `warehouses`, dan `warehouse_locations`. Model kendaraan ditautkan ke varian melalui `product_variant_vehicles`. |
-| Dari mana barang diterima dan berapa biayanya? | `purchases` dan `purchase_items` mencatat pembelian. `inventory_batches` menyimpan kuantitas dan biaya per unit. `inventory_movements` memberi riwayat pergerakan yang merujuk ke dokumen sumber. |
-| Kendaraan apa yang dikerjakan dan siapa mekaniknya? | `service_orders` menyimpan SPK, `customer_vehicles` menyimpan kendaraan pelanggan, dan `service_order_items` menyimpan rincian barang atau jasa beserta penugasan mekanik. |
-| Apa yang ditagihkan, kapan dibayar, dan dari batch mana barang diambil? | `transactions` menjadi induk nota. `transaction_items` menyimpan rincian, `transaction_payment_attempts` menyimpan pembayaran, dan `transaction_item_batches` menautkan item ke batch terkait. |
-| Apa yang dikembalikan pelanggan? | `sales_returns` menyimpan dokumen retur, dan `sales_return_items` merujuk kembali ke baris transaksi asal. `cash_flows` mengaitkan penerimaan atau pengeluaran dengan dokumen sesuai alurnya. |
-
-Nomor dokumen memudahkan kasir dan admin menyebut sebuah nota atau SPK tanpa menyalin UUID. `DocumentSequenceService` membuat nomor menurut jenis dokumen dan cabang. Pola bawaan menyertakan kode cabang, prefiks, periode, dan nomor urut, misalnya `UTAMA/WO/202612/0001` untuk SPK atau `UTAMA/TRX/202612/0001` untuk nota pada data ilustrasi. Konfigurasi mendukung format yang berbeda serta reset harian, bulanan, tahunan, atau kelanjutan urutan. [Migrasi domain](database/migrations/2026_07_03_111841_create_pos_domain_tables.php) · [Penomoran dokumen](app/Services/DocumentSequenceService.php)
-
 ## Perjalanan pengembangan
 
 | Periode | Perkembangan yang tercatat di Git |

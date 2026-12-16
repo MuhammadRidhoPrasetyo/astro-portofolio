@@ -8,15 +8,20 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { accent, glow, title, description, category, kind, technologies, cover, illustration } = project.data;
+const { title, description, category, kind, technologies, cover, gallery, illustration, accent, glow } = project.data;
+const preview = cover ?? gallery[0];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<article class="project" data-kind={kind} style={{ '--accent': accent, '--glow': glow }}>
-	<ProjectPreview cover={cover} illustration={illustration} />
+<article
+	class:list={['project', { 'project-text': !preview && !illustration }]}
+	data-kind={kind}
+	style={{ '--accent': accent, '--glow': glow }}
+>
+	<ProjectPreview cover={preview} illustration={illustration} />
 	<div class="projectbody">
 		<div class="category">{category}</div>
-		<h3><a class="project-link" href={`${base}/proyek/${project.id}/`}>{title} <span aria-hidden="true">↗</span></a></h3>
+		<h3><a class="project-link" href={`${base}/proyek/${project.id}/`}>{title}</a></h3>
 		<p>{description}</p>
 		<TechTags technologies={technologies} />
 	</div>

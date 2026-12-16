@@ -1,0 +1,14 @@
+{
+	"name": "astro-portofolio",
+	"compatibility_date": "2026-12-16",
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "auto-trailing-slash"
+	},
+	"routes": [
+		{
+			"pattern": "hello.mhmmdrdhprstyo.web.id",
+			"custom_domain": true
+		}
+	]
+}

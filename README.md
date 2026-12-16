@@ -11,6 +11,15 @@ npm run dev -- --background
 
 Gunakan `npm run astro -- dev status`, `npm run astro -- dev logs`, dan `npm run astro -- dev stop` untuk mengelola server. Jalankan `npm run build` untuk menghasilkan situs statis di `dist/`.
 
+## Publikasi di Cloudflare Workers
+
+Pastikan zona `mhmmdrdhprstyo.web.id` aktif di akun Cloudflare yang digunakan untuk deploy. Konfigurasi `wrangler.jsonc` menetapkan `hello.mhmmdrdhprstyo.web.id` sebagai Custom Domain dan menyajikan folder `dist/` sebagai Static Assets.
+
+```sh
+npm run build
+npx wrangler deploy
+```
+
 ## Menambahkan proyek
 
 Buat file seperti `src/content/projects/aplikasi-inventaris.md`. Nama file menjadi bagian dari URL, misalnya `/proyek/aplikasi-inventaris/`.

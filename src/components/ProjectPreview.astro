@@ -10,9 +10,9 @@ const chartHeights = [35, 68, 50, 82, 61, 92];
 ---
 
 {cover ? (
-	<Image class="project-cover" src={cover.src} alt={cover.alt} />
+	<Image class="project-cover" src={cover.src} alt={cover.alt} width={800} />
 ) : illustration && (
-	<div class="mock" aria-hidden="true">
+	<div class="mock" role="img" aria-label={`Ilustrasi tampilan ${illustration.title}`}>
 		<div class="mockwindow">
 			<div class="mocktop"><i></i><i></i><i></i><span>{illustration.label}</span></div>
 			<div class="mockmain">

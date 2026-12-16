@@ -14,9 +14,9 @@ illustration:
   variant: chart
 ---
 
-# ERP PT Cahaya Fajar Kaltim
+# ERP
 
-ERP PT Cahaya Fajar Kaltim adalah aplikasi web internal yang menghubungkan pengadaan barang dan jasa, persediaan, administrasi SDM, dan pekerjaan lapangan. Tim gudang dan pengadaan menggunakan ERP untuk menindaklanjuti permintaan dari tiap bagian. Tim SDM mengelola kehadiran, lembur, dan usulan penerimaan karyawan, sementara petugas lapangan mencatat patroli dan inspeksi aset melalui ponsel.
+ERP adalah aplikasi web internal yang menghubungkan pengadaan barang dan jasa, persediaan, administrasi SDM, dan pekerjaan lapangan. Tim gudang dan pengadaan menggunakan ERP untuk menindaklanjuti permintaan dari tiap bagian. Tim SDM mengelola kehadiran, lembur, dan usulan penerimaan karyawan, sementara petugas lapangan mencatat patroli dan inspeksi aset melalui ponsel.
 
 ## Kontribusi saya
 

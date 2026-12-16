@@ -8,73 +8,64 @@ import Layout from '../layouts/Layout.astro';
 const projects = (await getCollection('projects')).sort(
 	(a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'id'),
 );
+const backend = ['PHP', 'Laravel', 'Filament', 'Inertia.js'];
+const frontend = ['Vue.js', 'Livewire', 'Nuxt UI', 'HTML', 'CSS'];
+const learning = ['Go', 'Gin', 'GORM', 'Nuxt', 'PostgreSQL'];
 
 const skills = [
-	{ label: 'Backend', icon: '{ }', technologies: ['PHP', 'Laravel', 'Filament', 'Inertia.js'] },
-	{ label: 'Frontend & UI', icon: '</>', technologies: ['Vue.js', 'Livewire', 'Nuxt UI', 'HTML', 'CSS'] },
-	{ label: 'Database', icon: '◎', technologies: ['MySQL', 'SQLite'] },
+	{ label: 'Backend', technologies: backend },
+	{ label: 'Frontend & UI', technologies: frontend },
+	{ label: 'Database', technologies: ['MySQL', 'SQLite'] },
+	{ label: 'Arsitektur', technologies: ['Modular monolith', 'Service–Repository'] },
+	{ label: 'Sedang saya pelajari', technologies: learning },
+];
+
+const profile = [
+	{ key: 'backend', technologies: backend },
+	{ key: 'frontend', technologies: frontend },
+	{ key: 'learning', technologies: learning },
 ];
 ---
 
 <Layout
-	title="Ridho Prasetyo — Portofolio"
-	description="Portofolio Muhammad Ridho Prasetyo, IT Programmer dan Full-stack Developer."
+	title="Ridho Prasetyo | Full-stack Developer"
+	description="Portofolio Muhammad Ridho Prasetyo. Saya menerima pembuatan website custom, termasuk portal rekrutmen dan aplikasi web untuk operasional bisnis."
 >
 	<section class="hero">
 		<div>
-			<div class="eyebrow">IT Programmer · Indonesia</div>
-			<h1>Halo, saya <em>Ridho.</em><br /><span class="roleline">Full-stack Developer.</span></h1>
+			<p class="hero-role">IT Programmer · Indonesia</p>
+			<h1>Halo, saya Ridho.<span>Full-stack Developer</span></h1>
 			<p class="intro">
-				Saya <strong>Muhammad Ridho Prasetyo</strong>, seorang IT Programmer yang sehari-hari
-				mengembangkan aplikasi web, terutama sistem internal perusahaan dan aplikasi untuk kebutuhan bisnis.
+				Saya <strong>Muhammad Ridho Prasetyo</strong>. Saya mengembangkan aplikasi web untuk
+				operasional perusahaan dan bisnis, serta menerima proyek pembuatan website custom.
 			</p>
 			<div class="actions">
-				<a class="btn primary" href="#projects">Lihat proyek <span aria-hidden="true">↗</span></a>
-				<a class="btn secondary" href="#contact">Hubungi saya <span aria-hidden="true">↗</span></a>
+				<a class="btn primary" href="#projects">Lihat proyek <span aria-hidden="true">↓</span></a>
+				<a class="btn hero-contact" href="#contact">Hubungi saya</a>
 			</div>
 		</div>
 
-		<aside class="profile" aria-label="Profil singkat">
-			<div class="window" aria-hidden="true">
-				<div class="dots"><i></i><i></i><i></i></div>
-				<span>developer.ts</span>
-			</div>
-			<div class="profilebody">
-				<div class="identity">
-					<div class="avatar" aria-hidden="true">MR</div>
-					<div>
-						<b>Ridho Prasetyo</b>
-						<small>IT Programmer / Full-stack Developer</small>
-					</div>
-				</div>
-				<pre class="code"><code><span class="key">const</span> developer <span class="punct">{'= {'}</span>{'\n  focus: '}<span class="str">'Aplikasi bisnis'</span>{',\n  backend: '}<span class="str">'Laravel'</span>{',\n  frontend: '}<span class="str">'Vue &amp; Livewire'</span>{',\n  learning: '}<span class="str">['Go', 'Nuxt']</span>{'\n'}<span class="punct">{'};'}</span></code></pre>
-				<div class="stats">
-					<div><strong>{projects.length}</strong><small>Proyek pilihan</small></div>
-					<div><strong>Full-stack</strong><small>Bidang pengembangan</small></div>
-				</div>
-			</div>
-		</aside>
+		<figure class="developer-profile">
+			<figcaption><span>Profil teknis</span><span>developer.ts</span></figcaption>
+			<pre><code><span class="code-keyword">const</span> developer {'= {\n'}{profile.map(({ key, technologies }) => (
+				<><span class="code-field">{'  '}{key}{': ['}{technologies.map((technology, index) => (
+					<><span class="code-value">'{technology}'</span>{index < technologies.length - 1 ? ', ' : ''}</>
+				))}{'],'}</span>{'\n'}</>
+			))}{'};'}</code></pre>
+		</figure>
 	</section>
 
 	<ProjectList projects={projects} />
 
-	<section class="section" id="stack" aria-labelledby="stack-heading">
+	<section class="section stack" id="stack" aria-labelledby="stack-heading">
 		<h2 class="section-heading" id="stack-heading">Teknologi yang saya gunakan</h2>
 		<div class="skills">
-			{skills.map(({ label, icon, technologies }) => (
+			{skills.map(({ label, technologies }) => (
 				<div class="skill">
-					<h3><span class="icon" aria-hidden="true">{icon}</span>{label}</h3>
+					<h3>{label}</h3>
 					<TechTags technologies={technologies} />
 				</div>
 			))}
-		</div>
-		<div class="skill architecture">
-			<h3><span class="icon" aria-hidden="true">#</span>Pendekatan yang biasa saya pakai</h3>
-			<TechTags technologies={['Modular monolith', 'Service–Repository']} />
-		</div>
-		<div class="learning">
-			<b>Sedang saya pelajari</b>
-			<TechTags technologies={['Go', 'Gin', 'GORM', 'Nuxt', 'PostgreSQL']} />
 		</div>
 	</section>
 

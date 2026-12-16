@@ -24,7 +24,7 @@ const filters = [
 ---
 
 <section class="section" id="projects" aria-labelledby="projects-heading">
-	<h2 class="section-heading" id="projects-heading">Proyek saya</h2>
+	<h2 class="section-heading" id="projects-heading">Proyek</h2>
 	{filters.length > 2 && (
 		<div class="filters" id="project-filters" role="group" aria-label="Filter proyek" hidden>
 			{filters.map(({ kind, name, count }) => (
@@ -41,6 +41,7 @@ const filters = [
 		</div>
 	)}
 	{projects.length > 0 ? (
+		<p class="visually-hidden" id="project-status" role="status"></p>
 		<div class="projects" id="project-list">
 			{projects.map((project) => <ProjectCard project={project} />)}
 		</div>
@@ -55,6 +56,7 @@ const filters = [
 	if (filters) {
 		const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-filter]');
 		const projects = document.querySelectorAll<HTMLElement>('#project-list [data-kind]');
+		const status = document.getElementById('project-status');
 
 		for (const button of buttons) {
 			button.addEventListener('click', () => {
@@ -66,6 +68,11 @@ const filters = [
 
 				for (const project of projects) {
 					project.hidden = filter !== 'all' && project.dataset.kind !== filter;
+				}
+
+				if (status) {
+					const visible = document.querySelectorAll('#project-list [data-kind]:not([hidden])').length;
+					status.textContent = `${visible} proyek ditampilkan.`;
 				}
 			});
 		}

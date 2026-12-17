@@ -41,7 +41,7 @@ Jelaskan tujuan proyek dan kontribusi Anda di sini.
 - Tulis fitur yang ingin Anda tampilkan.
 ```
 
-- Pilih `kind: internal` untuk sistem perusahaan atau `kind: business` untuk aplikasi bisnis.
+- Pilih `kind: internal` untuk sistem perusahaan atau `kind: business` untuk proyek klien.
 - Nilai `order` yang lebih kecil tampil lebih awal. Jika tidak diisi, nilainya 100.
 - Untuk menampilkan tangkapan layar pada kartu dan halaman detail, simpan gambar di dekat file Markdown dan tambahkan `cover` ke frontmatter.
 

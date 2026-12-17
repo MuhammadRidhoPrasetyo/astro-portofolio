@@ -1,0 +1,193 @@
+---
+import { contact } from '../data/contact';
+
+const whatsappNumber = contact.whatsapp;
+const topics = [
+	'Website Company Profile',
+	'Aplikasi Web Operasional Bisnis',
+	'Konsultasi Proyek Custom',
+	'Lainnya',
+];
+---
+
+<div class="wa-widget" data-wa-widget data-wa-number={whatsappNumber}>
+	<button
+		type="button"
+		class="wa-fab"
+		data-wa-open
+		aria-label="Kirim pesan WhatsApp"
+		aria-haspopup="dialog"
+		aria-controls="wa-modal"
+	>
+		<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+			<path d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a10 10 0 0 0 4.95 1.31h.01c5.53 0 10.02-4.49 10.02-10.02C22.07 6.49 17.57 2 12.04 2Zm5.83 14.23c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z" />
+		</svg>
+	</button>
+
+	<dialog class="wa-dialog" id="wa-modal" aria-labelledby="wa-modal-title" data-wa-dialog>
+		<header class="wa-dialog-header">
+			<div>
+				<h2 id="wa-modal-title">Kirim pesan WhatsApp</h2>
+				<p class="wa-dialog-subtitle">Kepada Ridho Prasetyo</p>
+			</div>
+			<button type="button" class="wa-dialog-close" data-wa-close aria-label="Tutup modal WhatsApp">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+					<path d="M18 6 6 18M6 6l12 12" />
+				</svg>
+			</button>
+		</header>
+
+		<form class="wa-form" data-wa-form novalidate>
+			<div class="wa-field-grid">
+				<label class="wa-field">
+					<span>Nama</span>
+					<input
+						type="text"
+						name="name"
+						placeholder="Contoh: Budi Santoso"
+						autocomplete="name"
+						data-wa-name
+					/>
+				</label>
+
+				<label class="wa-field">
+					<span>Kebutuhan</span>
+					<select name="topic" data-wa-topic>
+						{topics.map((topic) => (
+							<option value={topic}>{topic}</option>
+						))}
+					</select>
+				</label>
+			</div>
+
+			<div class="wa-field">
+				<div class="wa-field-head">
+					<label for="wa-message">Format pesan (dapat diedit)</label>
+					<button type="button" class="wa-reset" data-wa-reset hidden>Reset format</button>
+				</div>
+				<textarea
+					id="wa-message"
+					name="message"
+					rows="6"
+					required
+					data-wa-message
+				></textarea>
+				<p class="wa-error" data-wa-error hidden>Pesan WhatsApp tidak boleh kosong.</p>
+			</div>
+
+			<footer class="wa-dialog-actions">
+				<button type="button" class="wa-btn-cancel" data-wa-close>Batal</button>
+				<button type="submit" class="wa-btn-send">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="m22 2-7 20-4-9-9-4Z" />
+						<path d="M22 2 11 13" />
+					</svg>
+					<span>Kirim</span>
+				</button>
+			</footer>
+		</form>
+	</dialog>
+</div>
+
+<script>
+	for (const widget of document.querySelectorAll<HTMLElement>('[data-wa-widget]')) {
+		const phone = widget.dataset.waNumber ?? '6282153404665';
+		const openBtn = widget.querySelector<HTMLButtonElement>('[data-wa-open]');
+		const dialog = widget.querySelector<HTMLDialogElement>('[data-wa-dialog]');
+		const form = widget.querySelector<HTMLFormElement>('[data-wa-form]');
+		const nameInput = widget.querySelector<HTMLInputElement>('[data-wa-name]');
+		const topicSelect = widget.querySelector<HTMLSelectElement>('[data-wa-topic]');
+		const messageInput = widget.querySelector<HTMLTextAreaElement>('[data-wa-message]');
+		const resetBtn = widget.querySelector<HTMLButtonElement>('[data-wa-reset]');
+		const errorEl = widget.querySelector<HTMLElement>('[data-wa-error]');
+		const closeBtns = widget.querySelectorAll<HTMLButtonElement>('[data-wa-close]');
+
+		if (!openBtn || !dialog || !form || !nameInput || !topicSelect || !messageInput || !resetBtn || !errorEl) {
+			continue;
+		}
+
+		let isCustomEdited = false;
+
+		function buildTemplate() {
+			const name = nameInput!.value.trim();
+			const topic = topicSelect!.value.trim();
+			const greeting = name
+				? `Halo Mas Ridho, saya ${name} ingin berdiskusi mengenai ${topic}.`
+				: `Halo Mas Ridho, saya ingin berdiskusi mengenai ${topic}.`;
+
+			return `${greeting}\n\nGambaran kebutuhan saya:\n- `;
+		}
+
+		function syncTemplate(force = false) {
+			if (isCustomEdited && !force) return;
+			messageInput!.value = buildTemplate();
+			if (force) {
+				isCustomEdited = false;
+				resetBtn!.hidden = true;
+			}
+			errorEl!.hidden = true;
+		}
+
+		syncTemplate(true);
+
+		nameInput.addEventListener('input', () => syncTemplate());
+		topicSelect.addEventListener('change', () => syncTemplate());
+
+		messageInput.addEventListener('input', () => {
+			isCustomEdited = messageInput.value !== buildTemplate();
+			resetBtn.hidden = !isCustomEdited;
+			if (messageInput.value.trim()) {
+				errorEl.hidden = true;
+			}
+		});
+
+		resetBtn.addEventListener('click', () => {
+			syncTemplate(true);
+			messageInput.focus();
+		});
+
+		openBtn.addEventListener('click', () => {
+			if (!isCustomEdited) {
+				syncTemplate(true);
+			}
+			if (typeof dialog.showModal === 'function') {
+				dialog.showModal();
+				nameInput.focus();
+			} else {
+				const url = `https://wa.me/${phone}?text=${encodeURIComponent(messageInput.value.trim())}`;
+				window.open(url, '_blank', 'noopener,noreferrer');
+			}
+		});
+
+		for (const btn of closeBtns) {
+			btn.addEventListener('click', () => dialog.close());
+		}
+
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) {
+				dialog.close();
+			}
+		});
+
+		dialog.addEventListener('close', () => {
+			openBtn.focus({ preventScroll: true });
+		});
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const text = messageInput.value.trim();
+			if (!text) {
+				errorEl.hidden = false;
+				messageInput.focus();
+				return;
+			}
+
+			const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+			const opened = window.open(url, '_blank', 'noopener,noreferrer');
+			if (!opened) {
+				window.location.href = url;
+			}
+			dialog.close();
+		});
+	}
+</script>

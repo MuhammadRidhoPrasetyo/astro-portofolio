@@ -1,84 +1,334 @@
 ---
-import { getImage } from 'astro:assets';
-import '../styles/portfolio.css';
-import logo from '../assets/R-Logo.png';
-import portfolioCard from '../assets/portfolio-share.jpg';
+import { getImage } from "astro:assets";
+import "../styles/portfolio.css";
+import logo from "../assets/R-Logo.png";
+import portfolioCard from "../assets/portfolio-share.jpg";
+import WhatsAppWidget from "../components/WhatsAppWidget.astro";
 
 interface Props {
-	title: string;
-	description: string;
-	shareImage?: { src: ImageMetadata; alt: string };
+    title: string;
+    description: string;
+    shareImage?: { src: ImageMetadata; alt: string };
 }
 
 const { title, description, shareImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageWidth = shareImage
-	? Math.max(1, Math.min(1200, shareImage.src.width, Math.floor(shareImage.src.height * 1200 / 630)))
-	: portfolioCard.width;
-const imageHeight = Math.max(1, Math.round(imageWidth * 630 / 1200));
+    ? Math.max(
+          1,
+          Math.min(
+              1200,
+              shareImage.src.width,
+              Math.floor((shareImage.src.height * 1200) / 630),
+          ),
+      )
+    : portfolioCard.width;
+const imageHeight = Math.max(1, Math.round((imageWidth * 630) / 1200));
 const image = shareImage
-	? await getImage({ src: shareImage.src, width: imageWidth, height: imageHeight, fit: 'cover', format: 'jpg' })
-	: portfolioCard;
+    ? await getImage({
+          src: shareImage.src,
+          width: imageWidth,
+          height: imageHeight,
+          fit: "cover",
+          format: "jpg",
+      })
+    : portfolioCard;
 const imageUrl = new URL(image.src, canonical);
-const imageAlt = shareImage?.alt ?? 'Logo R, Ridho Prasetyo, Full-stack Developer.';
-const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const imageAlt =
+    shareImage?.alt ?? "Logo R, Ridho Prasetyo, Full-stack Developer.";
+const home = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
+const [headerLogo, favicon, appleTouchIcon] = await Promise.all([
+    getImage({ src: logo, width: 68, height: 68, format: "png" }),
+    getImage({ src: logo, width: 48, height: 48, format: "png" }),
+    getImage({ src: logo, width: 180, height: 180, format: "png" }),
+]);
 ---
 
 <!doctype html>
 <html lang="id" prefix="og: https://ogp.me/ns#">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={description} />
-		<meta name="theme-color" content="#10151c" />
-		<meta name="generator" content={Astro.generator} />
-		<link rel="canonical" href={canonical.href} />
-		<link rel="sitemap" href={`${home}sitemap-index.xml`} />
-		<link rel="icon" href={`${home}favicon.ico`} sizes="48x48" />
-		<link rel="apple-touch-icon" href={`${home}apple-touch-icon.png`} sizes="180x180" />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Portofolio Ridho Prasetyo" />
-		<meta property="og:locale" content="id_ID" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical.href} />
-		<meta property="og:image" content={imageUrl.href} />
-		<meta property="og:image:type" content="image/jpeg" />
-		<meta property="og:image:width" content={String(imageWidth)} />
-		<meta property="og:image:height" content={String(imageHeight)} />
-		<meta property="og:image:alt" content={imageAlt} />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={imageUrl.href} />
-		<meta name="twitter:image:alt" content={imageAlt} />
-		<title>{title}</title>
-	</head>
-	<body id="top">
-		<a class="skip-link" href="#main-content">Ke konten utama</a>
-		<header class="nav">
-			<div class="wrap">
-				<a class="brand" href={`${home}#top`}>
-					<img class="mark" src={logo.src} alt="" width="34" height="34" />
-					<span>Ridho Prasetyo</span>
-				</a>
-				<nav class="navlinks" aria-label="Navigasi utama">
-					<a href={`${home}#projects`}>Proyek</a>
-					<a href={`${home}#stack`}>Teknologi</a>
-					<a href={`${home}#about`}>Tentang Saya</a>
-					<a href={`${home}#contact`}>Kontak</a>
-				</nav>
-			</div>
-		</header>
-		<main class="wrap" id="main-content" tabindex="-1">
-			<slot />
-		</main>
-		<footer class="footer wrap">
-			<span>© Muhammad Ridho Prasetyo</span>
-			<div class="footer-right">
-				<a href={`${home}#contact`}>Kontak</a>
-				<a href="#top">Kembali ke atas ↑</a>
-			</div>
-		</footer>
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#10151c" />
+        <script is:inline>
+            (() => {
+                document.documentElement.dataset.js = "true";
+                let stored = null;
+                try {
+                    stored = localStorage.getItem("theme");
+                } catch {}
+                const theme =
+                    stored === "light" || stored === "dark"
+                        ? stored
+                        : window.matchMedia("(prefers-color-scheme: light)")
+                                .matches
+                          ? "light"
+                          : "dark";
+                document.documentElement.dataset.theme = theme;
+                const meta = document.querySelector('meta[name="theme-color"]');
+                if (meta)
+                    meta.setAttribute(
+                        "content",
+                        theme === "light" ? "#f6f4ef" : "#10151c",
+                    );
+            })();
+        </script>
+        <meta name="generator" content={Astro.generator} />
+        <link rel="canonical" href={canonical.href} />
+        <link rel="sitemap" href={`${home}sitemap-index.xml`} />
+        <link rel="icon" href={favicon.src} type="image/png" sizes="48x48" />
+        <link
+            rel="apple-touch-icon"
+            href={appleTouchIcon.src}
+            sizes="180x180"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Portofolio Ridho Prasetyo" />
+        <meta property="og:locale" content="id_ID" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={imageUrl.href} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content={String(imageWidth)} />
+        <meta property="og:image:height" content={String(imageHeight)} />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageUrl.href} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+        <title>{title}</title>
+    </head>
+    <body id="top">
+        <a class="skip-link" href="#main-content">
+            Ke konten utama
+        </a>
+        <header class="nav">
+            <div class="wrap">
+                <a class="brand" href={`${home}#top`}>
+                    <img
+                        class="mark"
+                        src={headerLogo.src}
+                        alt=""
+                        width="34"
+                        height="34"
+                    />
+                    <span>Ridho Prasetyo</span>
+                </a>
+                <div class="nav-menu">
+                    <nav
+                        class="navlinks"
+                        id="primary-nav"
+                        aria-label="Navigasi utama"
+                    >
+                        <a href={`${home}#projects`}>Proyek</a>
+                        <a href={`${home}#stack`}>Teknologi</a>
+                        <a href={`${home}#about`}>Tentang Saya</a>
+                        <a href={`${home}#contact`}>Kontak</a>
+                    </nav>
+                    <div class="nav-actions">
+                        <button
+                            type="button"
+                            class="theme-toggle"
+                            id="theme-toggle"
+                            aria-label="Ganti ke mode terang"
+                            aria-pressed="false"
+                        >
+                            <svg
+                                class="theme-icon theme-icon-sun"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+                            </svg>
+                            <svg
+                                class="theme-icon theme-icon-moon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            class="nav-toggle"
+                            id="nav-toggle"
+                            aria-controls="primary-nav"
+                            aria-expanded="false"
+                            aria-label="Buka menu navigasi"
+                        >
+                            <svg
+                                class="nav-icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <line
+                                    class="hamburger-line hamburger-line-top"
+                                    x1="4"
+                                    y1="7"
+                                    x2="20"
+                                    y2="7"
+                                ></line>
+                                <line
+                                    class="hamburger-line hamburger-line-mid"
+                                    x1="4"
+                                    y1="12"
+                                    x2="20"
+                                    y2="12"
+                                ></line>
+                                <line
+                                    class="hamburger-line hamburger-line-bot"
+                                    x1="4"
+                                    y1="17"
+                                    x2="20"
+                                    y2="17"
+                                ></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="wrap" id="main-content" tabindex="-1">
+            <slot />
+        </main>
+        <footer class="footer wrap">
+            <span>© Muhammad Ridho Prasetyo</span>
+            <div class="footer-right">
+                <a href="#top">Kembali ke atas ↑</a>
+            </div>
+        </footer>
+        <WhatsAppWidget />
+        <script>
+            const themeToggle = document.getElementById("theme-toggle");
+            const themeMeta = document.querySelector(
+                'meta[name="theme-color"]',
+            );
+            const mediaQuery = window.matchMedia(
+                "(prefers-color-scheme: light)",
+            );
+
+            function applyTheme(theme: "light" | "dark", persist = false) {
+                document.documentElement.dataset.theme = theme;
+                if (persist) {
+                    try {
+                        localStorage.setItem("theme", theme);
+                    } catch {}
+                }
+                if (themeMeta)
+                    themeMeta.setAttribute(
+                        "content",
+                        theme === "light" ? "#f6f4ef" : "#10151c",
+                    );
+                if (themeToggle) {
+                    const isLight = theme === "light";
+                    themeToggle.setAttribute("aria-pressed", String(isLight));
+                    themeToggle.setAttribute(
+                        "aria-label",
+                        isLight
+                            ? "Ganti ke mode gelap"
+                            : "Ganti ke mode terang",
+                    );
+                }
+            }
+
+            const initialTheme =
+                document.documentElement.dataset.theme === "light"
+                    ? "light"
+                    : "dark";
+            applyTheme(initialTheme);
+
+            themeToggle?.addEventListener("click", () => {
+                const current =
+                    document.documentElement.dataset.theme === "light"
+                        ? "light"
+                        : "dark";
+                applyTheme(current === "light" ? "dark" : "light", true);
+            });
+
+            mediaQuery.addEventListener("change", (event) => {
+                try {
+                    if (localStorage.getItem("theme")) return;
+                } catch {}
+                applyTheme(event.matches ? "light" : "dark");
+            });
+
+            window.addEventListener("storage", (event) => {
+                if (event.key !== "theme") return;
+                const next =
+                    event.newValue === "light" || event.newValue === "dark"
+                        ? event.newValue
+                        : mediaQuery.matches
+                          ? "light"
+                          : "dark";
+                applyTheme(next);
+            });
+
+            const navToggle = document.getElementById("nav-toggle");
+            const primaryNav = document.getElementById("primary-nav");
+            const navHeader = document.querySelector(".nav");
+
+            function setMenuOpen(open: boolean) {
+                if (!navToggle || !primaryNav) return;
+                navToggle.setAttribute("aria-expanded", String(open));
+                navToggle.setAttribute(
+                    "aria-label",
+                    open ? "Tutup menu navigasi" : "Buka menu navigasi",
+                );
+                primaryNav.classList.toggle("is-open", open);
+            }
+
+            navToggle?.addEventListener("click", () => {
+                const isOpen =
+                    navToggle.getAttribute("aria-expanded") === "true";
+                setMenuOpen(!isOpen);
+            });
+
+            primaryNav?.addEventListener("click", (event) => {
+                if ((event.target as Element | null)?.closest("a")) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (
+                    event.key !== "Escape" ||
+                    navToggle?.getAttribute("aria-expanded") !== "true"
+                )
+                    return;
+                setMenuOpen(false);
+                navToggle.focus();
+            });
+
+            document.addEventListener("click", (event) => {
+                if (navToggle?.getAttribute("aria-expanded") !== "true") return;
+                if (!navHeader?.contains(event.target as Node)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            window
+                .matchMedia("(min-width: 641px)")
+                .addEventListener("change", (event) => {
+                    if (event.matches) setMenuOpen(false);
+                });
+        </script>
+    </body>
 </html>

@@ -1,5 +1,5 @@
 ---
-title: Foodcourt Desa
+title: Foodcourt
 description: Saya membangun prototipe foodcourt untuk desa saya dengan pemesanan lewat QR meja, satu keranjang lintas gerai, kasir untuk pedagang, dan dasbor untuk pengelola.
 category: Kuliner lokal / Prototipe
 kind: personal

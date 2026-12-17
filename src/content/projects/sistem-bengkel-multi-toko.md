@@ -5,6 +5,11 @@ category: Otomotif / Multi-toko
 kind: business
 technologies: [Laravel, Inertia.js, Vue.js, Nuxt UI, SQLite]
 order: 4
+featured: true
+caseStudy:
+  problem: Tim bengkel perlu menghubungkan pekerjaan servis, transaksi kasir, dan stok suku cadang di beberapa cabang.
+  contribution: Saya mengembangkan alur dari penerimaan servis dan surat perintah kerja (SPK) sampai pembayaran, persediaan, dan retur dengan Laravel, Inertia, dan Vue.
+  outcome: Kasir dapat menarik rincian pekerjaan dari SPK. Staf dapat menelusuri pembayaran bertahap, mutasi stok, dan retur melalui nota asal.
 accent: '#f1bc79'
 glow: '#614831'
 gallery:
@@ -31,13 +36,9 @@ illustration:
   variant: table
 ---
 
-# POS Bengkel
-
 **Aplikasi kasir dan manajemen operasional bengkel berbasis web.** POS Bengkel menghubungkan penerimaan kendaraan, pekerjaan mekanik, penjualan suku cadang, stok gudang, pembayaran, dan retur dalam satu aplikasi yang mendukung beberapa cabang.
 
 Satu kunjungan ke bengkel bisa menghasilkan beberapa catatan. Petugas servis menerima keluhan dan mencatat kendaraan. Mekanik menambahkan pekerjaan serta suku cadang yang diperlukan. Kasir mengambil rincian pekerjaan untuk membuat nota dan mencatat pembayaran. Ketika nota disimpan, aplikasi juga memproses stok dan menghubungkan transaksi kembali ke surat perintah kerja (SPK). Jika pelanggan kembali untuk mengajukan retur, petugas bisa merujuk ke nota yang sama untuk melihat barang, jumlah, dan nilai penjualannya.
-
-[Alur operasional](#alur-operasional-dari-kendaraan-masuk-sampai-pembayaran) · [Fitur](#fitur-dan-aturan-bisnis) · [Tantangan teknis](#empat-tantangan-teknis) · [Arsitektur](#arsitektur-aplikasi) · [Pengujian](#bukti-pengujian) · [Demo](#skenario-demo)
 
 ## Masalah yang ditangani
 
@@ -57,7 +58,7 @@ POS Bengkel menghubungkan dokumen yang terlibat dalam pekerjaan tersebut. SPK da
 | Mekanik | Melihat konteks pekerjaan melalui ruang kerja servis sesuai akses. Nama mekanik bisa ditautkan ke item jasa agar pekerjaan dapat ditelusuri dalam laporan. |
 | Kasir | Mencari barang atau memindai barcode, menarik SPK ke keranjang, menyimpan nota, mencatat pembayaran lanjutan, dan mencetak bukti transaksi. |
 
-Petugas penerimaan dan petugas inventaris adalah fungsi operasional. Role bawaan yang ditetapkan seeder mencakup `owner`, `admin`, `kasir`, dan `mekanik`. Aplikasi juga mengenali `super-admin` untuk akses lintas cabang. [Role dan permission bawaan](database/seeders/UserRolePermissionSeeder.php) · [Model pengguna](app/Models/User.php)
+Petugas penerimaan dan petugas inventaris adalah fungsi operasional. Role bawaan yang ditetapkan seeder mencakup `owner`, `admin`, `kasir`, dan `mekanik`. Aplikasi juga mengenali `super-admin` untuk akses lintas cabang. Role dan permission bawaan (`database/seeders/UserRolePermissionSeeder.php`) · Model pengguna (`app/Models/User.php`)
 
 ## Alur operasional dari kendaraan masuk sampai pembayaran
 
@@ -76,7 +77,7 @@ Skenario berikut memakai nama dan angka ilustratif. Seorang pelanggan membawa mo
 
 </div>
 
-Perubahan status pekerjaan dan status pembayaran berjalan pada dua dokumen. `Invoiced` pada SPK berarti pekerjaan telah masuk ke nota. Nota mempunyai status pembayaran tersendiri, termasuk `unpaid`, `partial`, dan `paid`, sehingga petugas dapat membuka tagihan yang masih tersisa dari dokumen penjualan. [Penyimpanan SPK](app/Services/ServiceOrderService.php) · [Checkout dan pelunasan](app/Services/TransactionService.php) · [Pemrosesan retur](app/Services/SalesReturnService.php)
+Perubahan status pekerjaan dan status pembayaran berjalan pada dua dokumen. `Invoiced` pada SPK berarti pekerjaan telah masuk ke nota. Nota mempunyai status pembayaran tersendiri, termasuk `unpaid`, `partial`, dan `paid`, sehingga petugas dapat membuka tagihan yang masih tersisa dari dokumen penjualan. Penyimpanan SPK (`app/Services/ServiceOrderService.php`) · Checkout dan pelunasan (`app/Services/TransactionService.php`) · Pemrosesan retur (`app/Services/SalesReturnService.php`)
 
 ## Fitur dan aturan bisnis
 
@@ -84,7 +85,7 @@ Perubahan status pekerjaan dan status pembayaran berjalan pada dua dokumen. `Inv
 
 Setelah masuk, pengguna menemukan portal yang mengarahkan mereka ke ruang kerja kasir, servis, dan pengelolaan sesuai hak akses. Aplikasi menyediakan manajemen akun, role, dan permission, serta pengaturan profil dan kata sandi. Izin dibedakan menurut tindakan. Melihat daftar retur, membuat retur, dan mencetak buktinya memakai permission yang berbeda. Widget tertentu juga memiliki izin tersendiri karena dapat menampilkan informasi keuangan atau nilai penjualan.
 
-Satu pengguna dapat ditugaskan ke beberapa cabang. Pengguna dengan beberapa penugasan bisa mengganti cabang aktif dari konteks sesi. Data seperti transaksi, pekerjaan servis, dan stok pada gudang mengikuti cabang yang relevan. Sebagian master data mendukung nilai global agar dapat digunakan bersama, misalnya katalog, harga, atau diskon yang tersedia pada lebih dari satu cabang. Harga aktif cabang dapat menggantikan harga global untuk varian yang sama di POS. [Portal](resources/js/Pages/Portal.vue) · [Konteks cabang](app/Services/StoreContext.php) · [Pengaturan pengguna](app/Services/UserService.php) · [Rute web](routes/web.php)
+Satu pengguna dapat ditugaskan ke beberapa cabang. Pengguna dengan beberapa penugasan bisa mengganti cabang aktif dari konteks sesi. Data seperti transaksi, pekerjaan servis, dan stok pada gudang mengikuti cabang yang relevan. Sebagian master data mendukung nilai global agar dapat digunakan bersama, misalnya katalog, harga, atau diskon yang tersedia pada lebih dari satu cabang. Harga aktif cabang dapat menggantikan harga global untuk varian yang sama di POS. `resources/js/Pages/Portal.vue` · Konteks cabang (`app/Services/StoreContext.php`) · Pengaturan pengguna (`app/Services/UserService.php`) · Rute web (`routes/web.php`)
 
 ### Katalog produk, varian, harga, dan kompatibilitas
 
@@ -94,7 +95,7 @@ Halaman detail produk mengelompokkan informasi umum, varian, stok, harga, dan di
 
 Harga jual dapat ditetapkan secara global atau untuk cabang tertentu. Perubahan harga dicatat pada riwayat harga. Katalog kasir memprioritaskan harga cabang yang aktif, lalu harga global, lalu harga jual bawaan varian. Diskon dapat berupa nominal atau persentase. Checkout juga dapat menyimpan diskon pada baris item dan tambahan diskon untuk keseluruhan keranjang.
 
-Untuk pekerjaan administrasi, aplikasi menyediakan template impor CSV, opsi melewati SKU yang sudah ada, dan ekspor varian berupa CSV. Daftar varian juga memiliki tampilan cetak yang dapat disimpan sebagai PDF dari dialog browser. [Model varian](app/Models/ProductVariant.php) · [Detail produk](resources/js/Pages/products/show.vue) · [Riwayat harga](app/Services/ProductPriceService.php) · [Katalog POS](app/Http/Resources/PosCatalogVariantResource.php) · [Impor CSV](app/Services/ProductImportService.php) · [Ekspor CSV](app/Services/ProductExportService.php) · [Tampilan cetak varian](resources/js/Pages/product-variants/print.vue)
+Untuk pekerjaan administrasi, aplikasi menyediakan template impor CSV, opsi melewati SKU yang sudah ada, dan ekspor varian berupa CSV. Daftar varian juga memiliki tampilan cetak yang dapat disimpan sebagai PDF dari dialog browser. Model varian (`app/Models/ProductVariant.php`) · Detail produk (`resources/js/Pages/products/show.vue`) · Riwayat harga (`app/Services/ProductPriceService.php`) · Katalog POS (`app/Http/Resources/PosCatalogVariantResource.php`) · Impor CSV (`app/Services/ProductImportService.php`) · Ekspor CSV (`app/Services/ProductExportService.php`) · Tampilan cetak varian (`resources/js/Pages/product-variants/print.vue`)
 
 ### Pembelian, gudang, rak, dan stok
 
@@ -108,19 +109,19 @@ Gudang merupakan unit penyimpanan yang terkait dengan cabang. Lokasi di dalam gu
 | Transfer stok | Barang dipindahkan dari satu gudang atau lokasi penyimpanan ke tujuan lain. | Persediaan berkurang di asal dan bertambah di tujuan. Mutasi keluar dan masuk merujuk ke dokumen transfer yang sama. |
 | Stock opname | Petugas membandingkan stok sistem dengan jumlah fisik. | Sistem menerapkan selisih hasil hitung dan mencatat pergerakan persediaannya. |
 
-Ketiga dokumen menyimpan status `draft`, `posted`, atau `cancelled`. Draft memberi ruang untuk memeriksa item sebelum persediaan berubah. Stock opname menyimpan angka stok sistem, hasil hitung fisik, dan selisih per baris. Daftar stok untuk lembar hitung dapat dimuat bertahap per gudang. [Pembelian](app/Services/PurchaseService.php) · [Penyiapan stok](app/Services/ProductStockService.php) · [Penyesuaian](app/Services/StockAdjustmentService.php) · [Transfer](app/Services/StockTransferService.php) · [Stock opname](app/Services/StockOpnameService.php)
+Ketiga dokumen menyimpan status `draft`, `posted`, atau `cancelled`. Draft memberi ruang untuk memeriksa item sebelum persediaan berubah. Stock opname menyimpan angka stok sistem, hasil hitung fisik, dan selisih per baris. Daftar stok untuk lembar hitung dapat dimuat bertahap per gudang. Pembelian (`app/Services/PurchaseService.php`) · Penyiapan stok (`app/Services/ProductStockService.php`) · Penyesuaian (`app/Services/StockAdjustmentService.php`) · Transfer (`app/Services/StockTransferService.php`) · Stock opname (`app/Services/StockOpnameService.php`)
 
 ### Ruang kerja servis dan layar antrean
 
 SPK menyimpan identitas pelanggan, kontak, kendaraan, waktu masuk, keluhan, diagnosis, estimasi biaya, dan rincian pekerjaan. Petugas dapat memilih pelanggan dari master data atau mengisi identitas langsung pada SPK. Relasi ke kendaraan pelanggan membantu mengingat data kendaraan, sementara informasi kendaraan dan pelanggan yang dipakai ketika pekerjaan dibuat ikut tersimpan pada SPK.
 
-Kanban memperlihatkan antrean check-in, pengerjaan, unit yang menunggu suku cadang, dan kendaraan siap. Perubahan status dapat disertai perubahan penugasan mekanik pada item jasa. Pesanan yang telah dibuatkan nota dan pesanan yang dibatalkan dapat dikenali dari status dokumennya. Tampilan TV membantu ruang tunggu mengikuti antrean dan perkembangan pekerjaan. Halaman itu menerima pembaruan melalui event dan memiliki pemuatan ulang berkala. [Ruang kerja servis](resources/js/Pages/services/index.vue) · [Layar antrean](resources/js/Pages/services/display.vue) · [Pengelolaan status](app/Http/Controllers/ServiceOrderController.php)
+Kanban memperlihatkan antrean check-in, pengerjaan, unit yang menunggu suku cadang, dan kendaraan siap. Perubahan status dapat disertai perubahan penugasan mekanik pada item jasa. Pesanan yang telah dibuatkan nota dan pesanan yang dibatalkan dapat dikenali dari status dokumennya. Tampilan TV membantu ruang tunggu mengikuti antrean dan perkembangan pekerjaan. Halaman itu menerima pembaruan melalui event dan memiliki pemuatan ulang berkala. Ruang kerja servis (`resources/js/Pages/services/index.vue`) · Layar antrean (`resources/js/Pages/services/display.vue`) · Pengelolaan status (`app/Http/Controllers/ServiceOrderController.php`)
 
 ### Kasir, pembayaran, dan cetak
 
 Kasir dapat membuka transaksi langsung, mencari barang lewat nama atau SKU, memindai barcode, menyaring kategori dan kecocokan kendaraan, atau mengambil SPK untuk mengisi keranjang. Nota menyimpan kuantitas, harga, diskon, pajak bila diisi, jumlah diterima, dan kembalian. Jenis item membedakan suku cadang dan jasa, sehingga biaya pekerjaan dapat ditagihkan pada nota yang sama dengan barang.
 
-Metode pembayaran dikelola sebagai master data. Checkout menyimpan pembayaran awal jika ada. Pembayaran lanjutan tercatat sebagai entri terpisah dengan waktu, jumlah, metode, dan petugas. Riwayat tersebut membuat satu nota dengan beberapa pembayaran tetap bisa dibaca dari detail transaksi. Kasir dapat mencetak nota melalui halaman khusus. Modul printer menyediakan daftar konfigurasi printer per cabang dan menyiapkan data uji cetak. [Terminal kasir](resources/js/Pages/transactions/create.vue) · [Validasi checkout](app/Http/Requests/StoreTransactionRequest.php) · [Detail transaksi](resources/js/Pages/transactions/show.vue) · [Cetak nota](resources/js/Pages/transactions/print.vue) · [Konfigurasi printer](app/Http/Controllers/PrinterController.php)
+Metode pembayaran dikelola sebagai master data. Checkout menyimpan pembayaran awal jika ada. Pembayaran lanjutan tercatat sebagai entri terpisah dengan waktu, jumlah, metode, dan petugas. Riwayat tersebut membuat satu nota dengan beberapa pembayaran tetap bisa dibaca dari detail transaksi. Kasir dapat mencetak nota melalui halaman khusus. Modul printer menyediakan daftar konfigurasi printer per cabang dan menyiapkan data uji cetak. Terminal kasir (`resources/js/Pages/transactions/create.vue`) · Validasi checkout (`app/Http/Requests/StoreTransactionRequest.php`) · Detail transaksi (`resources/js/Pages/transactions/show.vue`) · Cetak nota (`resources/js/Pages/transactions/print.vue`) · Konfigurasi printer (`app/Http/Controllers/PrinterController.php`)
 
 ### Void, refund, dan tukar garansi
 
@@ -130,19 +131,19 @@ Metode pembayaran dikelola sebagai master data. Checkout menyimpan pembayaran aw
 | Retur dengan refund | Barang baik dapat kembali menjadi stok jual. Barang rusak masuk ke gudang karantina cabang. | Dokumen retur menautkan kembali item ke nota asli dan mencatat dana yang dikembalikan. Jumlah retur dibatasi berdasarkan kuantitas yang sudah pernah diretur. |
 | Tukar garansi | Barang yang masuk diproses menurut kondisinya. Stok suku cadang pengganti berkurang di gudang pengganti. | Dokumen merekam penggantian dengan nilai refund nol. Sistem memeriksa ketersediaan stok barang pengganti. |
 
-Gudang karantina memberi lokasi untuk barang rusak dan menjaga agar persediaan tersebut tidak muncul sebagai stok jual di POS. Retur memiliki halaman detail dan bukti cetak sendiri, sehingga pengguna dapat membuka nota asli sekaligus melihat dokumen pengembaliannya. [Void transaksi](app/Services/TransactionService.php) · [Refund dan penggantian barang](app/Services/SalesReturnService.php) · [Cetak retur](resources/js/Pages/sales-returns/print.vue)
+Gudang karantina memberi lokasi untuk barang rusak dan menjaga agar persediaan tersebut tidak muncul sebagai stok jual di POS. Retur memiliki halaman detail dan bukti cetak sendiri, sehingga pengguna dapat membuka nota asli sekaligus melihat dokumen pengembaliannya. Void transaksi (`app/Services/TransactionService.php`) · Refund dan penggantian barang (`app/Services/SalesReturnService.php`) · Cetak retur (`resources/js/Pages/sales-returns/print.vue`)
 
 ### Arus kas, dasbor, dan laporan staf
 
 Arus kas menyimpan penerimaan dan pengeluaran dengan kategori, tanggal, cabang, nominal, serta petugas. Pembayaran awal saat checkout, pembelian, dan pengembalian dana dapat menghasilkan entri yang merujuk ke dokumen asal. Pelunasan berikutnya tercatat pada riwayat pembayaran nota. Petugas juga dapat membuat catatan kas manual. Dasbor menampilkan ringkasan kas, transaksi, dan stok sesuai izin pengguna. Peringatan persediaan membedakan stok habis, stok di bawah minimum, dan stok yang mendekati minimum.
 
-Laporan staf memiliki filter tanggal dan cakupan cabang. Untuk kasir, laporan merangkum jumlah transaksi, total penjualan, dan nilai rata-rata transaksi. Untuk mekanik, laporan menghitung item pekerjaan, jumlah SPK yang ditangani, nilai jasa, dan rata-rata nilai per pekerjaan. Halaman ringkasan menyediakan detail transaksi atau pekerjaan per staf, sehingga pengelola bisa melihat catatan yang membentuk angka tersebut. [Arus kas](app/Http/Controllers/CashFlowController.php) · [Dasbor](app/Http/Controllers/DashboardController.php) · [Perhitungan laporan](app/Http/Controllers/StaffPerformanceReportController.php) · [Halaman laporan](resources/js/Pages/reports/staff-performance.vue)
+Laporan staf memiliki filter tanggal dan cakupan cabang. Untuk kasir, laporan merangkum jumlah transaksi, total penjualan, dan nilai rata-rata transaksi. Untuk mekanik, laporan menghitung item pekerjaan, jumlah SPK yang ditangani, nilai jasa, dan rata-rata nilai per pekerjaan. Halaman ringkasan menyediakan detail transaksi atau pekerjaan per staf, sehingga pengelola bisa melihat catatan yang membentuk angka tersebut. Arus kas (`app/Http/Controllers/CashFlowController.php`) · Dasbor (`app/Http/Controllers/DashboardController.php`) · Perhitungan laporan (`app/Http/Controllers/StaffPerformanceReportController.php`) · Halaman laporan (`resources/js/Pages/reports/staff-performance.vue`)
 
 ### Backup dan pemulihan SQLite
 
 Halaman pengaturan database mendukung unduh salinan SQLite, riwayat backup, dan pemulihan dari unggahan atau backup yang tersedia. Unggahan besar dapat dikirim dalam beberapa bagian. Pekerjaan pemulihan disiapkan di area sementara dan dijalankan lewat proses CLI terpisah, sementara browser meminta status untuk menampilkan progres.
 
-Proses tersebut memeriksa integritas sumber, menyiapkan migrasi pada salinan yang akan digunakan, dan membuat backup database aktif sebelum pemulihan. Dengan snapshot melalui mekanisme backup SQLite, salinan juga dapat memperhitungkan perubahan yang masih tersimpan di WAL. Pengaturan database menyediakan reset data transaksi dengan opsi yang dapat dipilih dan backup pendahuluan. Untuk diagnosis masalah, Log Viewer memiliki otorisasi khusus untuk role `owner`. [Pemulihan SQLite](app/Services/DatabaseRestoreService.php) · [Pengaturan database](resources/js/Pages/settings/database.vue) · [Reset data transaksi](app/Services/ResetTransactionDataService.php) · [Otorisasi Log Viewer](app/Providers/AppServiceProvider.php)
+Proses tersebut memeriksa integritas sumber, menyiapkan migrasi pada salinan yang akan digunakan, dan membuat backup database aktif sebelum pemulihan. Dengan snapshot melalui mekanisme backup SQLite, salinan juga dapat memperhitungkan perubahan yang masih tersimpan di WAL. Pengaturan database menyediakan reset data transaksi dengan opsi yang dapat dipilih dan backup pendahuluan. Untuk diagnosis masalah, Log Viewer memiliki otorisasi khusus untuk role `owner`. Pemulihan SQLite (`app/Services/DatabaseRestoreService.php`) · Pengaturan database (`resources/js/Pages/settings/database.vue`) · Reset data transaksi (`app/Services/ResetTransactionDataService.php`) · Otorisasi Log Viewer (`app/Providers/AppServiceProvider.php`)
 
 ## Empat tantangan teknis
 
@@ -152,25 +153,25 @@ Stok saat ini menjawab berapa unit yang tersedia. Biaya barang terjual harus men
 
 Contoh sederhana. Gudang membeli dua unit pada biaya Rp35.000 per unit, kemudian tiga unit pada biaya Rp40.000. Penjualan tiga unit memakai dua unit dari batch pertama dan satu unit dari batch kedua. Biaya yang tercatat pada item menjadi **Rp110.000**, yaitu `2 × Rp35.000 + 1 × Rp40.000`. Batch kedua masih memiliki dua unit. Jika nota dibatalkan, rujukan pada `transaction_item_batches` memungkinkan aplikasi mengembalikan kuantitas yang dipakai pada batch terkait.
 
-Penyimpanan nota, item, pengurangan stok, alokasi batch, dan penautan SPK berada dalam transaksi database yang sama pada checkout. Selain saldo stok, sistem menyimpan mutasi masuk dan keluar yang merujuk ke dokumen asal. Dengan cara itu, petugas dapat melihat saldo hari ini dan menelusuri aktivitas yang mengubah saldo tersebut. [Alokasi FIFO dan void](app/Services/TransactionService.php) · [Model alokasi batch](app/Models/TransactionItemBatch.php) · [Model mutasi](app/Models/InventoryMovement.php)
+Penyimpanan nota, item, pengurangan stok, alokasi batch, dan penautan SPK berada dalam transaksi database yang sama pada checkout. Selain saldo stok, sistem menyimpan mutasi masuk dan keluar yang merujuk ke dokumen asal. Dengan cara itu, petugas dapat melihat saldo hari ini dan menelusuri aktivitas yang mengubah saldo tersebut. Alokasi FIFO dan void (`app/Services/TransactionService.php`) · Model alokasi batch (`app/Models/TransactionItemBatch.php`) · Model mutasi (`app/Models/InventoryMovement.php`)
 
 ### 2. Memperluas akses cabang sambil mempertahankan akun yang sudah ada
 
 Model awal memiliki satu `store_id` pada akun pengguna. Ketika satu staf perlu bekerja di beberapa bengkel, skema menambahkan tabel penghubung `store_user`. Migrasi menyalin penugasan lama ke tabel penghubung. Akun yang sudah digunakan tetap memiliki cabang asalnya setelah migrasi, dan pengelola dapat menambah atau mencabut penugasan tanpa membuat akun baru untuk setiap cabang.
 
-Hubungan pengguna dengan cabang menentukan cakupan data. Sesi menentukan cabang yang aktif dalam antarmuka. Permission menentukan tindakan yang dapat dijalankan. Ketiganya bertemu saat staf mengganti cabang, membuka dokumen, atau ikut berlangganan channel realtime. Server memeriksa keanggotaan cabang untuk channel privat `store.{storeId}`, sehingga konteks siaran mengikuti pembagian akses operasional. Skenario pengujiannya mencakup penugasan beberapa cabang, pencabutan akses, pembacaan data POS dan servis, serta migrasi akun lama. [Migrasi keanggotaan](database/migrations/2026_12_08_024520_create_store_user_table.php) · [Pemilihan cabang aktif](app/Services/StoreContext.php) · [Otorisasi channel](routes/channels.php) · [Pengujian akses cabang](tests/Feature/MultiStoreAccessTest.php)
+Hubungan pengguna dengan cabang menentukan cakupan data. Sesi menentukan cabang yang aktif dalam antarmuka. Permission menentukan tindakan yang dapat dijalankan. Ketiganya bertemu saat staf mengganti cabang, membuka dokumen, atau ikut berlangganan channel realtime. Server memeriksa keanggotaan cabang untuk channel privat `store.{storeId}`, sehingga konteks siaran mengikuti pembagian akses operasional. Skenario pengujiannya mencakup penugasan beberapa cabang, pencabutan akses, pembacaan data POS dan servis, serta migrasi akun lama. Migrasi keanggotaan (`database/migrations/2026_12_08_024520_create_store_user_table.php`) · Pemilihan cabang aktif (`app/Services/StoreContext.php`) · Otorisasi channel (`routes/channels.php`) · Pengujian akses cabang (`tests/Feature/MultiStoreAccessTest.php`)
 
 ### 3. Menjaga katalog kasir cepat dibuka dan layak dicari
 
 Terminal POS perlu memuat nama barang, variasi, foto, harga cabang, diskon, kompatibilitas kendaraan, dan stok jual. Setiap data tambahan membuat pembukaan katalog lebih berat ketika jumlah produk bertambah. Implementasi membatasi muatan katalog menjadi **48 varian per halaman** dan menyediakan informasi apakah halaman berikutnya tersedia. Query memilih kolom yang diperlukan terminal dan menghitung stok jual di database berdasarkan cabang dan gudang. Pelanggan serta rincian SPK tersedia lewat endpoint yang diminta saat kasir membutuhkannya.
 
-Scan barcode atau SKU memakai pencarian kecocokan langsung di katalog aktif. Dengan begitu, kasir dapat menemukan barang yang belum muncul pada halaman katalog yang terbuka. Jika kode persis belum ditemukan, pencarian cadangan hanya mengembalikan barang bila hasilnya tunggal. Untuk lembar stock opname, *cursor pagination* memuat stok gudang per **200 baris**. Migrasi menambahkan indeks untuk akses katalog aktif, lookup varian per produk, dan query stok gudang. Satu pengujian POS memakai **5.000 produk sintetis** untuk memeriksa ukuran halaman dan pemindaian di luar halaman pertama. [Query katalog dan scan](app/Http/Controllers/TransactionController.php) · [Paginasi opname](app/Services/StockOpnameService.php) · [Indeks katalog dan stok](database/migrations/2026_12_01_011710_add_catalog_and_warehouse_stock_indexes.php) · [Skenario 5.000 produk](tests/Feature/TransactionPOSTest.php)
+Scan barcode atau SKU memakai pencarian kecocokan langsung di katalog aktif. Dengan begitu, kasir dapat menemukan barang yang belum muncul pada halaman katalog yang terbuka. Jika kode persis belum ditemukan, pencarian cadangan hanya mengembalikan barang bila hasilnya tunggal. Untuk lembar stock opname, *cursor pagination* memuat stok gudang per **200 baris**. Migrasi menambahkan indeks untuk akses katalog aktif, lookup varian per produk, dan query stok gudang. Satu pengujian POS memakai **5.000 produk sintetis** untuk memeriksa ukuran halaman dan pemindaian di luar halaman pertama. Query katalog dan scan (`app/Http/Controllers/TransactionController.php`) · Paginasi opname (`app/Services/StockOpnameService.php`) · Indeks katalog dan stok (`database/migrations/2026_12_01_011710_add_catalog_and_warehouse_stock_indexes.php`) · Skenario 5.000 produk (`tests/Feature/TransactionPOSTest.php`)
 
 ### 4. Menangani gangguan komunikasi dan pemulihan data
 
 Layar antrean dan terminal kasir dapat terbuka pada perangkat yang berbeda saat SPK atau stok berubah. Aplikasi mengirim `ServiceOrderUpdated` dan `ProductStockChanged` melalui Laravel Reverb. Antarmuka mendengarkan event lewat Laravel Echo dan memuat ulang data yang terkait. Publikasi event pada alur inti seperti pembuatan SPK memakai penanganan kegagalan tersendiri. Operasi SPK tetap dapat selesai saat server Reverb tidak dapat dijangkau, dan layar antrean mempunyai pemuatan ulang berkala untuk membaca perubahan dari server.
 
-Pemulihan database berukuran besar juga mempunyai pekerjaan yang terpisah dari respons halaman. Browser mengirim file per bagian dan menampilkan progres. Proses CLI melakukan verifikasi dan persiapan di salinan sementara sebelum menerapkan hasil pemulihan. Riwayat backup menyediakan salinan database yang aktif sebelum proses tersebut. Pengujian mencakup file di atas dua megabita, database korup, proses yang gagal mulai, dan verifikasi bahwa worker memakai database SQLite yang sama dengan proses web. [Event servis](app/Events/ServiceOrderUpdated.php) · [Event stok](app/Events/ProductStockChanged.php) · [Tes saat Reverb gagal](tests/Feature/ReverbBroadcastingResilienceTest.php) · [Tes pemulihan](tests/Feature/DatabaseBackupTest.php)
+Pemulihan database berukuran besar juga mempunyai pekerjaan yang terpisah dari respons halaman. Browser mengirim file per bagian dan menampilkan progres. Proses CLI melakukan verifikasi dan persiapan di salinan sementara sebelum menerapkan hasil pemulihan. Riwayat backup menyediakan salinan database yang aktif sebelum proses tersebut. Pengujian mencakup file di atas dua megabita, database korup, proses yang gagal mulai, dan verifikasi bahwa worker memakai database SQLite yang sama dengan proses web. Event servis (`app/Events/ServiceOrderUpdated.php`) · Event stok (`app/Events/ProductStockChanged.php`) · Tes saat Reverb gagal (`tests/Feature/ReverbBroadcastingResilienceTest.php`) · Tes pemulihan (`tests/Feature/DatabaseBackupTest.php`)
 
 ## Arsitektur aplikasi
 
@@ -195,7 +196,7 @@ Rute menerima permintaan, Form Request memvalidasi input pada alur yang mengguna
 | Runtime dan operasi | Konfigurasi Docker Compose menyediakan profil FrankenPHP dengan Octane serta profil PHP-FPM dengan Nginx. Reverb dan queue worker memiliki layanan sendiri. Proyek juga memiliki jalur pengembangan dengan Laravel Herd. |
 | Pengujian | Pest 4 dan PHPUnit. Konfigurasi pengujian utama memakai SQLite *in-memory*, dengan skenario backup yang memakai file SQLite sementara. |
 
-[Dependensi PHP](composer.lock) · [Dependensi frontend](package-lock.json) · [Konfigurasi Vite](vite.config.js) · [Konfigurasi Docker](docker-compose.yml) · [Konfigurasi pengujian](phpunit.xml)
+Dependensi PHP (`composer.lock`) · Dependensi frontend (`package-lock.json`) · Konfigurasi Vite (`vite.config.js`) · Konfigurasi Docker (`docker-compose.yml`) · Konfigurasi pengujian (`phpunit.xml`)
 
 ## Perjalanan pengembangan
 
@@ -212,15 +213,15 @@ Urutan ini menunjukkan bagaimana cakupan proyek bertambah. Setelah katalog, SPK,
 
 | Skenario | Perilaku yang diperiksa | Rujukan |
 | --- | --- | --- |
-| Checkout retail dan servis | Stok berkurang, SPK tertaut ke transaksi, jumlah yang melebihi stok ditolak, dan daftar katalog tetap dibatasi pada kumpulan 5.000 produk. | [TransactionPOSTest](tests/Feature/TransactionPOSTest.php) |
-| Pembayaran sebagian | Nota dapat menerima pembayaran lanjutan dan menghitung kembalian jika jumlah yang diserahkan melebihi sisa tagihan. | [TransactionPOSTest](tests/Feature/TransactionPOSTest.php) |
-| FIFO dan void | Biaya barang mengikuti batch FIFO dan pembatalan mengembalikan stok serta batch pada skenario yang diuji. | [TransactionPOSTest](tests/Feature/TransactionPOSTest.php) · [TransactionVoidTest](tests/Feature/TransactionVoidTest.php) |
-| Retur dan karantina | Barang baik dapat direstok, barang rusak terpisah dari stok jual, dan tukar garansi mengurangi barang pengganti. | [SalesReturnTest](tests/Feature/SalesReturnTest.php) |
-| Multi-cabang | Pengguna bisa diberi atau dicabut akses cabang, cabang aktif dapat diganti, dan channel privat mengikuti penugasan. | [MultiStoreAccessTest](tests/Feature/MultiStoreAccessTest.php) · [PosAndServiceStoreScopeTest](tests/Feature/PosAndServiceStoreScopeTest.php) |
-| Dokumen persediaan | Penyesuaian, transfer, dan opname menerapkan perubahan persediaan setelah posting. Skenario opname juga meliputi pembatalan dan pemuatan halaman berikutnya. | [StockAdjustmentDocumentTest](tests/Feature/StockAdjustmentDocumentTest.php) · [StockTransferDocumentTest](tests/Feature/StockTransferDocumentTest.php) · [StockOpnameDocumentTest](tests/Feature/StockOpnameDocumentTest.php) |
-| Servis dan realtime | Tampilan TV dan perubahan status tersedia. Operasi servis tetap tersimpan ketika Reverb gagal dijangkau. | [ServiceOrderKanbanTest](tests/Feature/ServiceOrderKanbanTest.php) · [ReverbBroadcastingResilienceTest](tests/Feature/ReverbBroadcastingResilienceTest.php) |
-| Pemulihan SQLite | File valid dapat dipulihkan dengan progres dan salinan pendahuluan. File rusak atau proses pemulihan yang gagal tidak mengganti database aktif pada skenario yang diuji. | [DatabaseBackupTest](tests/Feature/DatabaseBackupTest.php) |
-| Laporan dan widget | Perhitungan kasir dan mekanik mengikuti tanggal yang dipilih. Akses laporan serta widget diperiksa menggunakan permission. | [StaffPerformanceReportTest](tests/Feature/StaffPerformanceReportTest.php) · [WidgetPermissionTest](tests/Feature/WidgetPermissionTest.php) |
+| Checkout retail dan servis | Stok berkurang, SPK tertaut ke transaksi, jumlah yang melebihi stok ditolak, dan daftar katalog tetap dibatasi pada kumpulan 5.000 produk. | `tests/Feature/TransactionPOSTest.php` |
+| Pembayaran sebagian | Nota dapat menerima pembayaran lanjutan dan menghitung kembalian jika jumlah yang diserahkan melebihi sisa tagihan. | `tests/Feature/TransactionPOSTest.php` |
+| FIFO dan void | Biaya barang mengikuti batch FIFO dan pembatalan mengembalikan stok serta batch pada skenario yang diuji. | `tests/Feature/TransactionPOSTest.php` · `tests/Feature/TransactionVoidTest.php` |
+| Retur dan karantina | Barang baik dapat direstok, barang rusak terpisah dari stok jual, dan tukar garansi mengurangi barang pengganti. | `tests/Feature/SalesReturnTest.php` |
+| Multi-cabang | Pengguna bisa diberi atau dicabut akses cabang, cabang aktif dapat diganti, dan channel privat mengikuti penugasan. | `tests/Feature/MultiStoreAccessTest.php` · `tests/Feature/PosAndServiceStoreScopeTest.php` |
+| Dokumen persediaan | Penyesuaian, transfer, dan opname menerapkan perubahan persediaan setelah posting. Skenario opname juga meliputi pembatalan dan pemuatan halaman berikutnya. | `tests/Feature/StockAdjustmentDocumentTest.php` · `tests/Feature/StockTransferDocumentTest.php` · `tests/Feature/StockOpnameDocumentTest.php` |
+| Servis dan realtime | Tampilan TV dan perubahan status tersedia. Operasi servis tetap tersimpan ketika Reverb gagal dijangkau. | `tests/Feature/ServiceOrderKanbanTest.php` · `tests/Feature/ReverbBroadcastingResilienceTest.php` |
+| Pemulihan SQLite | File valid dapat dipulihkan dengan progres dan salinan pendahuluan. File rusak atau proses pemulihan yang gagal tidak mengganti database aktif pada skenario yang diuji. | `tests/Feature/DatabaseBackupTest.php` |
+| Laporan dan widget | Perhitungan kasir dan mekanik mengikuti tanggal yang dipilih. Akses laporan serta widget diperiksa menggunakan permission. | `tests/Feature/StaffPerformanceReportTest.php` · `tests/Feature/WidgetPermissionTest.php` |
 
 Penyusunan studi kasus ini disertai satu kali eksekusi suite lengkap pada **PHP 8.5.11** dan **Pest 4.7.8**. Hasilnya **187 tes lulus dengan 1.910 assertion**. Perintah berikut menjalankan suite dari direktori proyek. Lingkungan tes menggunakan konfigurasi di `phpunit.xml`.
 

@@ -19,8 +19,9 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, category, technologies, cover, gallery, illustration, accent, glow } = project.data;
-const { Content } = await render(project);
+const { title, description, category, technologies, cover, gallery, illustration, accent, glow, caseStudy } = project.data;
+const { Content, headings } = await render(project);
+const sections = headings.filter(({ depth }) => depth === 2);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -32,6 +33,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			<h1>{title}</h1>
 			<TechTags technologies={technologies} />
 		</header>
+		{caseStudy && (
+			<dl class="case-study-summary" aria-label="Ringkasan studi kasus">
+				<div><dt>Masalah</dt><dd>{caseStudy.problem}</dd></div>
+				<div><dt>Peran saya</dt><dd>{caseStudy.contribution}</dd></div>
+				<div><dt>Hasil</dt><dd>{caseStudy.outcome}</dd></div>
+			</dl>
+		)}
+		{sections.length >= 4 && (
+			<details class="project-toc">
+				<summary>Daftar isi</summary>
+				<nav aria-label="Bagian studi kasus">
+					<ul>
+						{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+					</ul>
+				</nav>
+			</details>
+		)}
 		{gallery.length > 0 ? (
 			<ProjectGallery images={gallery} />
 		) : (cover || illustration) && (
@@ -42,5 +60,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		<div class="project-content">
 			{project.body?.trim() ? <Content /> : <p>{description}</p>}
 		</div>
+		{caseStudy && (
+			<footer class="case-study-contact">
+				<a class="btn primary" href={`${base}/#contact`}>Diskusikan proyek serupa</a>
+			</footer>
+		)}
 	</article>
 </Layout>

@@ -123,8 +123,17 @@ const hasMultiple = images.length > 1;
 			dialog.addEventListener('close', () => links[active].focus({ preventScroll: true }));
 		}
 
-		const linkedSlide = slides.findIndex((slide) => window.location.hash === `#${slide.id}`);
-		show(Math.max(linkedSlide, 0));
+		function getLinkedSlide() {
+			return slides.findIndex((slide) => window.location.hash === `#${slide.id}`);
+		}
+
+		show(Math.max(getLinkedSlide(), 0));
+		window.addEventListener('hashchange', () => {
+			const linkedSlide = getLinkedSlide();
+			if (linkedSlide < 0 || linkedSlide === active) return;
+			show(linkedSlide);
+			slides[linkedSlide].scrollIntoView({ block: 'start' });
+		});
 	}
 </script>
 

@@ -6,7 +6,9 @@ import TechTags from '../components/TechTags.astro';
 import Layout from '../layouts/Layout.astro';
 
 const projects = (await getCollection('projects')).sort(
-	(a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'id'),
+	(a, b) => Number(b.data.featured) - Number(a.data.featured)
+		|| a.data.order - b.data.order
+		|| a.data.title.localeCompare(b.data.title, 'id'),
 );
 const backend = ['PHP', 'Laravel', 'Filament', 'Inertia.js'];
 const frontend = ['Vue.js', 'Livewire', 'Nuxt UI', 'HTML', 'CSS'];
@@ -57,7 +59,7 @@ const profile = [
 
 	<ProjectList projects={projects} />
 
-	<section class="section stack" id="stack" aria-labelledby="stack-heading">
+	<section class="section stack" id="stack" aria-labelledby="stack-heading" data-reveal>
 		<h2 class="section-heading" id="stack-heading">Teknologi yang saya gunakan</h2>
 		<div class="skills">
 			{skills.map(({ label, technologies }) => (
@@ -69,7 +71,7 @@ const profile = [
 		</div>
 	</section>
 
-	<section class="section about" id="about" aria-labelledby="about-heading">
+	<section class="section about" id="about" aria-labelledby="about-heading" data-reveal>
 		<h2 id="about-heading">Tentang saya</h2>
 		<div>
 			<p>
@@ -85,3 +87,19 @@ const profile = [
 
 	<Contact />
 </Layout>
+
+<script>
+	if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const observer = new IntersectionObserver((entries) => {
+			for (const entry of entries) {
+				if (entry.intersectionRatio === 0 || entry.target.closest('[hidden]')) continue;
+				entry.target.classList.add('revealed');
+				observer.unobserve(entry.target);
+			}
+		}, { threshold: 0.05 });
+
+		for (const element of document.querySelectorAll('[data-reveal]')) {
+			if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+		}
+	}
+</script>

@@ -13,6 +13,12 @@ const projects = defineCollection({
 		kind: z.enum(['internal', 'business', 'personal']),
 		technologies: z.array(z.string().min(1)).default([]),
 		order: z.number().int().nonnegative().default(100),
+		featured: z.boolean().default(false),
+		caseStudy: z.object({
+			problem: z.string().min(1),
+			contribution: z.string().min(1),
+			outcome: z.string().min(1),
+		}).optional(),
 		accent: hexColor.default('#60a5fa'),
 		glow: hexColor.default('#203e67'),
 		cover: z.object({

@@ -7,8 +7,8 @@ technologies: [Laravel, Inertia.js, Vue.js, Nuxt UI, SQLite]
 order: 4
 featured: true
 caseStudy:
-  problem: Tim bengkel perlu menghubungkan pekerjaan servis, transaksi kasir, dan stok suku cadang di beberapa cabang.
-  contribution: Saya mengembangkan alur dari penerimaan servis dan surat perintah kerja (SPK) sampai pembayaran, persediaan, dan retur dengan Laravel, Inertia, dan Vue.
+  problem: Klien membutuhkan satu sistem untuk pekerjaan servis, kasir, dan stok di beberapa cabang, tetapi tidak ingin menggunakan layanan hosting untuk menjalankan aplikasi.
+  contribution: Saya mengembangkan alur dari penerimaan servis hingga pembayaran, persediaan, dan retur. Saya mengusulkan agar aplikasi berjalan di laptop pemilik, dapat diakses cabang lain melalui Cloudflare Tunnel, dan memakai SQLite untuk memudahkan pencadangan serta pemulihan database.
   outcome: Kasir dapat menarik rincian pekerjaan dari SPK. Staf dapat menelusuri pembayaran bertahap, mutasi stok, dan retur melalui nota asal.
 accent: '#f1bc79'
 glow: '#614831'
@@ -47,6 +47,12 @@ Penjualan suku cadang di bengkel punya konteks yang lebih luas daripada jumlah b
 Pemisahan pekerjaan itu terlihat ketika satu nota perlu dikoreksi. Jika pelanggan mengembalikan barang dalam kondisi baik, stok bisa tersedia lagi untuk dijual. Barang rusak harus tetap tercatat di gudang karantina. Tukar garansi perlu mengurangi stok barang pengganti. Pembatalan nota servis menambah satu konsekuensi lagi karena SPK perlu kembali tersedia bagi kasir.
 
 POS Bengkel menghubungkan dokumen yang terlibat dalam pekerjaan tersebut. SPK dapat menjadi sumber item nota, baris nota dapat terhubung dengan batch persediaan, dan dokumen retur menyimpan rujukan ke baris nota asal. Hubungan ini memberi petugas titik awal untuk menelusuri mengapa jumlah stok atau catatan kas berubah.
+
+## Akses antar cabang dan pencadangan database
+
+Klien ingin staf di beberapa bengkel bisa menggunakan sistem yang sama melalui browser, tetapi tidak ingin menjalankan aplikasi di layanan hosting. Saya mengusulkan agar laptop pemilik berfungsi sebagai server lokal selama bengkel beroperasi. Cloudflare Tunnel menghubungkan alamat web yang dibuka oleh staf di cabang lain ke aplikasi di laptop pemilik. Akses antar cabang tersedia selama laptop menyala, aplikasi berjalan, dan tunnel terhubung ke internet.
+
+Saya juga memilih SQLite agar pencadangan dan pemulihan database lebih mudah dikelola. Data operasional seluruh cabang tersimpan dalam satu file database di laptop pemilik. Pemilik dapat menyimpan salinan cadangan dan menggunakan fitur pemulihan untuk mengembalikan database ke kondisi saat cadangan tersebut dibuat.
 
 ## Siapa yang menggunakan aplikasi
 
